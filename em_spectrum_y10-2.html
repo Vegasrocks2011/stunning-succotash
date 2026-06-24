@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Electromagnetic Spectrum — Year 10 GCSE</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --radio: #6B48FF;
+    --micro: #2196F3;
+    --ir: #FF5722;
+    --vis: #9C27B0;
+    --uv: #673AB7;
+    --xray: #00BCD4;
+    --gamma: #F44336;
+    --correct: #2e7d32;
+    --wrong: #c62828;
+    --neutral: #37474f;
+    --bg: #f8f9fa;
+    --card: #ffffff;
+    --text: #1a1a2e;
+    --muted: #546e7a;
+    --border: #e0e0e0;
+    --accent: #3f51b5;
+  }
+
+  body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  .hero {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    color: white;
+    padding: 2rem 2rem 1.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(90deg, transparent, transparent 60px, rgba(255,255,255,0.02) 60px, rgba(255,255,255,0.02) 61px);
+  }
+  .hero h1 { font-size: 1.8rem; font-weight: 700; letter-spacing: -0.5px; position: relative; }
+  .hero p { color: rgba(255,255,255,0.7); margin-top: 0.5rem; font-size: 0.95rem; position: relative; }
+
+  /* SPECTRUM BAR */
+  .spectrum-bar {
+    display: flex;
+    height: 48px;
+    overflow: hidden;
+  }
+  .spec-seg {
+    flex: 1;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.6rem; font-weight: 700; color: white; text-transform: uppercase;
+    letter-spacing: 0.5px; cursor: pointer; transition: opacity 0.2s;
+    text-align: center; line-height: 1.2;
+  }
+  .spec-seg:hover { opacity: 0.85; }
+  .seg-radio { background: #4a0e8f; }
+  .seg-micro { background: #1565c0; }
+  .seg-ir { background: #bf360c; }
+  .seg-vis { background: linear-gradient(90deg,#e53935,#fb8c00,#fdd835,#43a047,#1e88e5,#8e24aa); }
+  .seg-uv { background: #6a1b9a; }
+  .seg-xray { background: #00838f; }
+  .seg-gamma { background: #b71c1c; }
+
+  /* NAV */
+  .nav {
+    display: flex; gap: 0; border-bottom: 2px solid var(--border);
+    background: white; flex-wrap: wrap;
+  }
+  .nav-btn {
+    padding: 0.85rem 1.25rem; border: none; background: none;
+    cursor: pointer; font-size: 0.9rem; color: var(--muted);
+    font-weight: 600; border-bottom: 3px solid transparent;
+    margin-bottom: -2px; transition: all 0.2s; white-space: nowrap;
+  }
+  .nav-btn:hover { color: var(--accent); }
+  .nav-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+  /* CONTENT */
+  .content { display: none; padding: 1.5rem; max-width: 900px; margin: 0 auto; }
+  .content.active { display: block; }
+
+  /* CARDS */
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 1.25rem; margin-bottom: 1rem;
+  }
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; }
+
+  .wave-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 1.25rem; border-top: 4px solid;
+  }
+  .wave-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem; }
+  .wave-card .uses, .wave-card .dangers {
+    font-size: 0.82rem; margin-top: 0.5rem;
+  }
+  .wave-card .uses span { background: #e8f5e9; color: #2e7d32; padding: 2px 8px; border-radius: 20px; display: inline-block; margin: 2px; }
+  .wave-card .dangers span { background: #ffebee; color: #c62828; padding: 2px 8px; border-radius: 20px; display: inline-block; margin: 2px; }
+
+  /* QUESTIONS */
+  .question-block {
+    background: white; border: 1px solid var(--border); border-radius: 12px;
+    padding: 1.25rem; margin-bottom: 1.25rem;
+  }
+  .q-header {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    margin-bottom: 1rem; gap: 1rem;
+  }
+  .q-number {
+    background: var(--accent); color: white;
+    border-radius: 50%; width: 28px; height: 28px; min-width: 28px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.8rem; font-weight: 700;
+  }
+  .q-marks {
+    background: #e8eaf6; color: var(--accent); padding: 2px 10px;
+    border-radius: 20px; font-size: 0.8rem; font-weight: 600; white-space: nowrap;
+  }
+  .q-text { font-size: 0.95rem; font-weight: 600; flex: 1; line-height: 1.5; }
+  .q-hint { font-size: 0.82rem; color: var(--muted); margin-bottom: 0.75rem; font-style: italic; }
+  .q-context { background: #f5f5f5; border-left: 3px solid var(--accent); padding: 0.75rem; border-radius: 0 8px 8px 0; font-size: 0.88rem; margin-bottom: 0.75rem; }
+
+  /* OPTIONS */
+  .options { display: flex; flex-direction: column; gap: 0.5rem; }
+  .option-btn {
+    padding: 0.65rem 1rem; border: 1.5px solid var(--border); border-radius: 8px;
+    background: white; cursor: pointer; font-size: 0.88rem; text-align: left;
+    transition: all 0.15s; line-height: 1.4;
+  }
+  .option-btn:hover:not(:disabled) { border-color: var(--accent); background: #e8eaf6; }
+  .option-btn.correct { background: #e8f5e9; border-color: var(--correct); color: var(--correct); font-weight: 600; }
+  .option-btn.wrong { background: #ffebee; border-color: var(--wrong); color: var(--wrong); }
+  .option-btn:disabled { cursor: default; }
+
+  /* WRITTEN */
+  .written-area {
+    width: 100%; min-height: 80px; padding: 0.75rem; border: 1.5px solid var(--border);
+    border-radius: 8px; font-size: 0.88rem; font-family: inherit; resize: vertical;
+    line-height: 1.6;
+  }
+  .written-area:focus { outline: none; border-color: var(--accent); }
+
+  .reveal-btn {
+    margin-top: 0.5rem; padding: 0.5rem 1.25rem; background: var(--accent);
+    color: white; border: none; border-radius: 8px; cursor: pointer;
+    font-size: 0.85rem; font-weight: 600; transition: background 0.2s;
+  }
+  .reveal-btn:hover { background: #303f9f; }
+
+  .mark-scheme {
+    display: none; margin-top: 0.75rem; background: #e8f5e9;
+    border: 1px solid #a5d6a7; border-radius: 8px; padding: 0.75rem;
+    font-size: 0.85rem; line-height: 1.6;
+  }
+  .mark-scheme.show { display: block; }
+  .mark-scheme strong { color: var(--correct); }
+  .mark-point { margin: 0.2rem 0; padding-left: 1rem; position: relative; }
+  .mark-point::before { content: '✓'; position: absolute; left: 0; color: var(--correct); font-weight: 700; }
+
+  /* FEEDBACK */
+  .feedback {
+    margin-top: 0.5rem; padding: 0.6rem 0.9rem; border-radius: 8px;
+    font-size: 0.85rem; display: none;
+  }
+  .feedback.show { display: block; }
+  .feedback.correct-fb { background: #e8f5e9; color: var(--correct); border: 1px solid #a5d6a7; }
+  .feedback.wrong-fb { background: #ffebee; color: var(--wrong); border: 1px solid #ef9a9a; }
+
+  /* SCORE */
+  .score-bar {
+    background: white; border: 1px solid var(--border); border-radius: 12px;
+    padding: 1rem 1.25rem; margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap;
+  }
+  .score-num { font-size: 2rem; font-weight: 700; color: var(--accent); }
+  .score-label { font-size: 0.85rem; color: var(--muted); }
+  .progress-track { flex: 1; min-width: 150px; background: #e0e0e0; border-radius: 20px; height: 8px; }
+  .progress-fill { height: 100%; border-radius: 20px; background: var(--accent); transition: width 0.3s; }
+  .reset-btn {
+    padding: 0.5rem 1.25rem; background: none; border: 1.5px solid var(--border);
+    border-radius: 8px; cursor: pointer; font-size: 0.85rem; font-weight: 600;
+    color: var(--muted); transition: all 0.2s;
+  }
+  .reset-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* SECTION HEADINGS */
+  .section-label {
+    font-size: 0.75rem; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 1px; color: var(--accent); margin: 1.5rem 0 0.75rem;
+  }
+  .q-type-badge {
+    font-size: 0.72rem; padding: 2px 8px; border-radius: 20px; font-weight: 600;
+    background: #fff3e0; color: #e65100;
+  }
+
+  /* TABLE */
+  table { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin-top: 0.5rem; }
+  th { background: #e8eaf6; padding: 0.5rem 0.75rem; text-align: left; font-weight: 700; }
+  td { padding: 0.5rem 0.75rem; border-bottom: 1px solid var(--border); }
+  tr:last-child td { border-bottom: none; }
+
+  /* MATCHING */
+  .match-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  .match-item {
+    padding: 0.6rem 0.9rem; border: 1.5px solid var(--border); border-radius: 8px;
+    cursor: pointer; font-size: 0.85rem; transition: all 0.2s; text-align: center;
+  }
+  .match-item:hover { border-color: var(--accent); }
+  .match-item.selected { border-color: var(--accent); background: #e8eaf6; }
+  .match-item.matched-correct { border-color: var(--correct); background: #e8f5e9; color: var(--correct); cursor: default; }
+  .match-item.matched-wrong { border-color: var(--wrong); background: #ffebee; color: var(--wrong); }
+
+  /* FILL BLANK */
+  .fill-input {
+    border: none; border-bottom: 2px solid var(--accent); padding: 2px 6px;
+    font-size: 0.9rem; width: 120px; text-align: center; background: transparent;
+    font-family: inherit;
+  }
+  .fill-input:focus { outline: none; }
+  .fill-input.correct-fill { border-color: var(--correct); color: var(--correct); }
+  .fill-input.wrong-fill { border-color: var(--wrong); color: var(--wrong); }
+
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 1.4rem; }
+    .content { padding: 1rem; }
+    .match-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>⚡ Electromagnetic Spectrum</h1>
+  <p>Uses &amp; Dangers — Year 10 GCSE Physics</p>
+</div>
+
+<div class="spectrum-bar">
+  <div class="spec-seg seg-radio" onclick="showWave('radio')">Radio</div>
+  <div class="spec-seg seg-micro" onclick="showWave('micro')">Micro-<br>waves</div>
+  <div class="spec-seg seg-ir" onclick="showWave('ir')">Infra-<br>red</div>
+  <div class="spec-seg seg-vis" onclick="showWave('vis')">Visible</div>
+  <div class="spec-seg seg-uv" onclick="showWave('uv')">UV</div>
+  <div class="spec-seg seg-xray" onclick="showWave('xray')">X-rays</div>
+  <div class="spec-seg seg-gamma" onclick="showWave('gamma')">Gamma</div>
+</div>
+
+<div class="nav">
+  <button class="nav-btn active" onclick="showTab('overview')">📡 Overview</button>
+  <button class="nav-btn" onclick="showTab('mcq')">🎯 MCQ Quiz</button>
+  <button class="nav-btn" onclick="showTab('written')">✍️ Written Questions</button>
+  <button class="nav-btn" onclick="showTab('grade79')">⭐ Grade 7–9</button>
+  <button class="nav-btn" onclick="showTab('match')">🔗 Match Up</button>
+</div>
+
+<!-- OVERVIEW TAB -->
+<div id="tab-overview" class="content active">
+  <div class="section-label">The electromagnetic spectrum — key facts</div>
+  <div class="card" style="margin-bottom:1rem;">
+    <table>
+      <tr>
+        <th>Wave</th><th>Typical Uses</th><th>Dangers</th><th>Relative frequency</th>
+      </tr>
+      <tr>
+        <td><strong style="color:#4a0e8f">Radio</strong></td>
+        <td>Broadcasting (TV, radio), MRI scanning, communication</td>
+        <td>Very low — non-ionising, generally safe</td>
+        <td>Lowest</td>
+      </tr>
+      <tr>
+        <td><strong style="color:#1565c0">Microwaves</strong></td>
+        <td>Cooking food, satellite communication, mobile phones, radar</td>
+        <td>Internal heating of body tissue (non-ionising)</td>
+        <td>↑</td>
+      </tr>
+      <tr>
+        <td><strong style="color:#bf360c">Infrared</strong></td>
+        <td>Thermal imaging, TV remotes, night vision, heating, optical fibres</td>
+        <td>Skin burns, eye damage</td>
+        <td>↑</td>
+      </tr>
+      <tr>
+        <td><strong style="color:#6a1b9a">Visible</strong></td>
+        <td>Sight, photography, optical fibres, lasers (surgery, cutting)</td>
+        <td>Laser eye damage, very intense light</td>
+        <td>↑</td>
+      </tr>
+      <tr>
+        <td><strong style="color:#6a1b9a">Ultraviolet</strong></td>
+        <td>Security markings (fluorescence), tanning, disinfection, detecting counterfeit bank notes</td>
+        <td>Skin cancer, sunburn, eye damage, cataracts — ionising</td>
+        <td>↑</td>
+      </tr>
+      <tr>
+        <td><strong style="color:#00838f">X-rays</strong></td>
+        <td>Medical imaging (broken bones), security scanning at airports</td>
+        <td>Ionising — can damage/mutate cells, cause cancer</td>
+        <td>↑</td>
+      </tr>
+      <tr>
+        <td><strong style="color:#b71c1c">Gamma rays</strong></td>
+        <td>Sterilising medical equipment, cancer treatment (radiotherapy), tracing (medical tracers)</td>
+        <td>Highly ionising — causes cancer, cell mutation, death at high doses</td>
+        <td>Highest</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="section-label">Key principles to remember</div>
+  <div class="card-grid">
+    <div class="card">
+      <strong>All EM waves…</strong><br><br>
+      • Travel at the speed of light in a vacuum (3 × 10⁸ m/s)<br>
+      • Are transverse waves<br>
+      • Can travel through a vacuum<br>
+      • Transfer energy
+    </div>
+    <div class="card">
+      <strong>Ionising radiation</strong><br><br>
+      UV, X-rays and gamma rays have enough energy to remove electrons from atoms, forming ions. This can damage DNA → mutations → cancer.
+    </div>
+    <div class="card">
+      <strong>Wave equation</strong><br><br>
+      <em>v = f × λ</em><br>
+      v = wave speed (m/s)<br>
+      f = frequency (Hz)<br>
+      λ = wavelength (m)<br><br>
+      Higher frequency → shorter wavelength → more energy
+    </div>
+    <div class="card">
+      <strong>Absorption &amp; emission</strong><br><br>
+      All objects emit and absorb EM radiation. Hotter objects emit more IR. Dark/matt surfaces are better absorbers and emitters.
+    </div>
+  </div>
+</div>
+
+<!-- MCQ QUIZ TAB -->
+<div id="tab-mcq" class="content">
+  <div class="score-bar">
+    <div>
+      <div class="score-num" id="mcq-score">0</div>
+      <div class="score-label">correct answers</div>
+    </div>
+    <div>
+      <div class="score-num" id="mcq-total" style="color:var(--muted)">0</div>
+      <div class="score-label">attempted</div>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="mcq-progress" style="width:0%"></div>
+    </div>
+    <button class="reset-btn" onclick="resetMCQ()">↺ Reset</button>
+  </div>
+
+  <div id="mcq-container"></div>
+</div>
+
+<!-- WRITTEN QUESTIONS TAB -->
+<div id="tab-written" class="content">
+  <div class="section-label">Short answer &amp; structured questions</div>
+  <div id="written-container"></div>
+</div>
+
+<!-- GRADE 7-9 TAB -->
+<div id="tab-grade79" class="content">
+  <div class="card" style="background:#1a1a2e;color:white;border:none;">
+    <strong style="color:#fdd835">⭐ Grade 7–9 Challenge Questions</strong><br>
+    <span style="font-size:0.85rem;opacity:0.8;">15 questions across grades 7, 8 and 9 — extended writing, evaluation, calculation chains and novel contexts. Filter by grade using the buttons below.</span>
+  </div>
+  <div id="grade79-container"></div>
+</div>
+
+<!-- MATCH UP TAB -->
+<div id="tab-match" class="content">
+  <div class="section-label">Match the use to the correct EM wave</div>
+  <p style="font-size:0.88rem;color:var(--muted);margin-bottom:1rem;">Click a use on the left, then click the matching EM wave on the right.</p>
+  <div id="match-score-bar" class="score-bar">
+    <div><div class="score-num" id="match-score">0</div><div class="score-label">matched</div></div>
+    <div><div class="score-num" id="match-total" style="color:var(--muted)">10</div><div class="score-label">total</div></div>
+    <div class="progress-track"><div class="progress-fill" id="match-progress" style="width:0%"></div></div>
+    <button class="reset-btn" onclick="resetMatch()">↺ Reset</button>
+  </div>
+  <div id="match-container"></div>
+</div>
+
+<script>
+// ===== TAB SWITCHING =====
+function showTab(id) {
+  document.querySelectorAll('.content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  event.target.classList.add('active');
+  if (id === 'match' && !matchBuilt) buildMatch();
+}
+
+function showWave(w) {
+  showTab('overview');
+  document.querySelectorAll('.nav-btn')[0].classList.add('active');
+}
+
+// ===== MCQ DATA =====
+const mcqData = [
+  { q: "Which type of electromagnetic wave is used in microwave ovens to heat food?", marks: 1, opts: ["Infrared radiation","Microwaves","Radio waves","Ultraviolet radiation"], ans: 1, fb: "Microwaves cause water molecules in food to vibrate, generating heat throughout the food." },
+  { q: "Which property is shared by all electromagnetic waves?", marks: 1, opts: ["They are all ionising","They all travel at 3 × 10⁸ m/s in a vacuum","They all have the same wavelength","They all require a medium to travel"], ans: 1, fb: "All EM waves travel at the speed of light (3 × 10⁸ m/s) in a vacuum, regardless of type." },
+  { q: "A doctor uses radiation to take an image of a patient's broken bone. Which type of EM radiation is used?", marks: 1, opts: ["Gamma rays","Ultraviolet","X-rays","Microwaves"], ans: 2, fb: "X-rays pass through soft tissue but are absorbed by denser bone, creating an image on a detector." },
+  { q: "Which of the following is a danger associated with ultraviolet radiation?", marks: 1, opts: ["Internal heating of tissue","Skin cancer and sunburn","Radiation burns from heat","Disruption of mobile signals"], ans: 1, fb: "UV is ionising — it can damage DNA in skin cells, leading to mutations and skin cancer." },
+  { q: "Gamma rays are used to sterilise medical equipment. Which property makes them suitable for this?", marks: 1, opts: ["They have a long wavelength","They travel through air","They are highly ionising and can kill bacteria","They are non-ionising and safe to use"], ans: 2, fb: "Gamma rays' high energy and ionising ability means they can destroy microorganisms, including harmful bacteria." },
+  { q: "Which electromagnetic wave has the LOWEST frequency?", marks: 1, opts: ["Gamma rays","X-rays","Visible light","Radio waves"], ans: 3, fb: "Radio waves have the lowest frequency (and longest wavelength) in the EM spectrum." },
+  { q: "Infrared radiation is used in thermal imaging cameras. Why?", marks: 1, opts: ["Warm objects emit more infrared than cool objects","Infrared travels faster than visible light","Infrared is ionising so it damages film","Infrared has a very high frequency"], ans: 0, fb: "All objects emit infrared; hotter objects emit more. Thermal cameras detect these differences to produce images." },
+  { q: "A TV remote control sends a signal to the TV. Which type of EM wave does it use?", marks: 1, opts: ["Microwaves","Radio waves","Infrared","Ultraviolet"], ans: 2, fb: "TV remotes use infrared pulses. The IR detector on the TV receives the coded signal." },
+  { q: "Which two types of EM radiation are used to transmit information along optical fibres?", marks: 1, opts: ["Gamma rays and X-rays","Visible light and infrared","Microwaves and radio waves","Ultraviolet and microwaves"], ans: 1, fb: "Optical fibres carry visible light and infrared as they are transmitted efficiently with minimal loss." },
+  { q: "X-rays can be harmful to living tissue. What is the best explanation for this?", marks: 1, opts: ["They heat cells rapidly","They are absorbed by all materials equally","They are ionising and can damage DNA","They cause water molecules to vibrate"], ans: 2, fb: "X-rays are ionising — they remove electrons from atoms, which can break chemical bonds in DNA, causing mutations." },
+  { q: "Which EM wave is used in mobile phone communication?", marks: 1, opts: ["X-rays","Gamma rays","Microwaves","Infrared"], ans: 2, fb: "Mobile phones use microwave signals to transmit data to and from phone masts." },
+  { q: "Ultraviolet radiation is used to detect fake bank notes. What property makes this possible?", marks: 1, opts: ["UV causes the special ink to fluoresce (glow)","UV is absorbed by genuine ink but not fake ink","UV heats the note revealing the hidden pattern","UV ionises the paper to reveal hidden marks"], ans: 0, fb: "Genuine bank notes contain inks that fluoresce (emit visible light) when exposed to UV, making security marks visible." },
+  { q: "Which type of EM radiation is used in radiotherapy to treat cancer?", marks: 1, opts: ["Infrared","Ultraviolet","X-rays","Gamma rays"], ans: 3, fb: "Gamma rays are used in radiotherapy. Their high penetrating power and ionising ability allows them to destroy tumour cells." },
+  { q: "A student says 'microwaves are dangerous because they are ionising'. Is the student correct?", marks: 1, opts: ["Yes — all microwaves are highly ionising","No — microwaves are non-ionising but can heat internal tissues","Yes — microwaves have very high frequency","No — microwaves are completely harmless"], ans: 1, fb: "Microwaves are non-ionising. Their danger is that they can cause internal heating of body tissues, unlike ionising radiation which damages DNA." },
+  { q: "Radio waves are used for MRI scanning in hospitals. What property makes them safe for this use?", marks: 1, opts: ["They are non-ionising","They are absorbed by bone","They travel faster than light","They are highly penetrating and ionising"], ans: 0, fb: "Radio waves are non-ionising, meaning they don't have enough energy to damage DNA or cells, making them safe for medical scanning." },
+  { q: "Which statement about the electromagnetic spectrum is correct?", marks: 1, opts: ["Higher frequency waves have longer wavelengths","Gamma rays travel faster than radio waves","All EM waves are transverse waves","EM waves need a medium to travel"], ans: 2, fb: "All electromagnetic waves are transverse — oscillations are perpendicular to the direction of energy transfer." },
+  { q: "A hospital uses gamma rays as medical tracers. What do medical tracers allow doctors to do?", marks: 1, opts: ["Take clear images of bones","Monitor blood flow and organ function","Sterilise surgical instruments","Heat tumour cells to kill them"], ans: 1, fb: "A radioactive tracer is introduced into the body. As it travels through organs, the gamma rays it emits are detected externally to monitor how organs are functioning." },
+  { q: "Which part of the EM spectrum causes chemical reactions in the skin leading to tanning and sunburn?", marks: 1, opts: ["Infrared","Visible light","Ultraviolet","Microwaves"], ans: 2, fb: "UV radiation has enough energy to drive chemical reactions in skin cells. At low doses this causes tanning; higher doses cause burning and DNA damage." },
+  { q: "Using the wave equation v = fλ, calculate the wavelength of a radio wave with frequency 100 MHz. (Speed of EM waves = 3 × 10⁸ m/s)", marks: 2, opts: ["3 m","30 m","300 m","3000 m"], ans: 0, fb: "λ = v ÷ f = (3 × 10⁸) ÷ (100 × 10⁶) = 3 m. Always convert MHz to Hz first (×10⁶)." },
+  { q: "Why do radiographers stand behind a lead screen when taking X-ray images of patients?", marks: 1, opts: ["To avoid the sound waves produced","To prevent static electricity build-up","To reduce their exposure to ionising radiation","To keep the room dark for the film"], ans: 2, fb: "Lead is very dense and absorbs X-rays. Radiographers work with X-rays daily, so reducing cumulative exposure to ionising radiation is vital to protect their health." },
+  { q: "Which pair correctly matches EM waves to their properties?", marks: 1, opts: ["Radio waves — highest frequency, ionising","Gamma rays — lowest frequency, non-ionising","Microwaves — longer wavelength than infrared","X-rays — shorter wavelength than gamma rays"], ans: 2, fb: "Microwaves have longer wavelengths than infrared (and lower frequency). Gamma rays have the shortest wavelength and highest frequency." },
+  { q: "Optical fibres use total internal reflection to transmit visible light and infrared. Which property makes optical fibres better than copper cables for data transfer?", marks: 1, opts: ["They are cheaper to manufacture","They can carry more data at higher speeds with less signal loss","They work in all weather conditions unlike copper","They use lower energy radiation so are safer"], ans: 1, fb: "Optical fibres can carry much larger amounts of data, at faster speeds, with less signal attenuation (loss) over long distances compared to copper cables." },
+  { q: "A nurse is checking that a UV lamp for disinfection is working. She looks directly at the UV lamp. Why is this dangerous?", marks: 1, opts: ["UV travels too fast for the eye to detect","UV can cause cataracts and damage the cornea","UV is absorbed before reaching the eye","UV heats the retina causing blurriness"], ans: 1, fb: "UV is ionising. It can damage the transparent cells of the cornea and lens, causing cataracts and other serious eye conditions." },
+  { q: "Infrared radiation is described as 'heat radiation'. Which statement best explains why?", marks: 1, opts: ["Infrared only travels through hot objects","Hotter objects emit more infrared and all surfaces absorb infrared as thermal energy","Infrared has a very high frequency, so it is energetic","Infrared is produced only by burning fuels"], ans: 1, fb: "All objects both emit and absorb infrared. Hotter objects emit more. When surfaces absorb IR, the energy is transferred as thermal energy — this is why we feel warm in sunlight." },
+];
+
+let mcqScore = 0, mcqAttempted = 0;
+
+function buildMCQ() {
+  const c = document.getElementById('mcq-container');
+  c.innerHTML = '';
+  mcqData.forEach((q, i) => {
+    const div = document.createElement('div');
+    div.className = 'question-block';
+    div.id = 'mcq-' + i;
+    div.innerHTML = `
+      <div class="q-header">
+        <div class="q-number">${i+1}</div>
+        <div class="q-text">${q.q}</div>
+        <div class="q-marks">${q.marks} mark${q.marks>1?'s':''}</div>
+      </div>
+      <div class="options">
+        ${q.opts.map((o,j)=>`<button class="option-btn" onclick="checkMCQ(${i},${j})" id="opt-${i}-${j}">${String.fromCharCode(65+j)}. ${o}</button>`).join('')}
+      </div>
+      <div class="feedback" id="fb-${i}"></div>
+    `;
+    c.appendChild(div);
+  });
+}
+
+function checkMCQ(qi, chosen) {
+  const q = mcqData[qi];
+  const fb = document.getElementById('fb-' + qi);
+  document.querySelectorAll(`[id^="opt-${qi}-"]`).forEach(b => b.disabled = true);
+  if (chosen === q.ans) {
+    document.getElementById(`opt-${qi}-${chosen}`).classList.add('correct');
+    fb.className = 'feedback correct-fb show';
+    fb.innerHTML = '✓ Correct! ' + q.fb;
+    mcqScore++;
+  } else {
+    document.getElementById(`opt-${qi}-${chosen}`).classList.add('wrong');
+    document.getElementById(`opt-${qi}-${q.ans}`).classList.add('correct');
+    fb.className = 'feedback wrong-fb show';
+    fb.innerHTML = '✗ Not quite. ' + q.fb;
+  }
+  mcqAttempted++;
+  document.getElementById('mcq-score').textContent = mcqScore;
+  document.getElementById('mcq-total').textContent = mcqAttempted;
+  document.getElementById('mcq-progress').style.width = Math.round(mcqScore/mcqData.length*100) + '%';
+}
+
+function resetMCQ() {
+  mcqScore = 0; mcqAttempted = 0;
+  document.getElementById('mcq-score').textContent = 0;
+  document.getElementById('mcq-total').textContent = 0;
+  document.getElementById('mcq-progress').style.width = '0%';
+  buildMCQ();
+}
+
+// ===== WRITTEN QUESTIONS =====
+const writtenData = [
+  {
+    marks: 2, type:'short',
+    q: "State two uses of infrared radiation.",
+    mark: ["Thermal imaging / night vision cameras","TV remote controls","Heating (e.g. electric heaters, grills)","Optical fibre communication","Security alarms (motion detectors)","Medical treatment (physiotherapy)"]
+  },
+  {
+    marks: 3, type:'short',
+    q: "Explain why ultraviolet radiation is more dangerous to human health than infrared radiation.",
+    mark: ["UV has a higher frequency (shorter wavelength) than infrared","UV is ionising — it has enough energy to remove electrons from atoms","This can damage DNA in skin cells, causing mutations","Infrared is non-ionising — it only causes heating effects","UV can cause skin cancer / cataracts"]
+  },
+  {
+    marks: 2, type:'short',
+    q: "A security scanner at an airport uses X-rays. Give one reason why X-rays are suitable for detecting items in luggage.",
+    mark: ["X-rays penetrate soft materials (e.g. clothing, plastic)","Dense materials (e.g. metal) absorb/block X-rays, creating contrast in the image","This allows the contents to be seen without opening the bag"]
+  },
+  {
+    marks: 4, type:'structured',
+    q: "A student is sunbathing on a beach. Describe and explain the risks of exposure to UV radiation from the sun, and suggest two precautions the student should take.",
+    context: "The Sun emits UV radiation. The Earth's atmosphere absorbs some UV, but significant amounts reach the ground.",
+    mark: ["UV is ionising radiation","It can damage DNA in skin cells","This may cause genetic mutations → skin cancer","It can also cause sunburn and eye damage (cataracts)","Precautions: apply high-SPF sunscreen (absorbs UV) / wear UV-blocking sunglasses / limit time in direct sun / wear protective clothing"]
+  },
+  {
+    marks: 3, type:'short',
+    q: "Give three differences between radio waves and gamma rays.",
+    mark: ["Gamma rays have a much higher frequency than radio waves","Gamma rays have a shorter wavelength than radio waves","Gamma rays are ionising; radio waves are non-ionising","Gamma rays carry more energy than radio waves","Gamma rays are more penetrating than radio waves","Radio waves are used for communication; gamma rays used in radiotherapy"]
+  },
+  {
+    marks: 4, type:'structured',
+    q: "Microwaves are used to cook food and to transmit mobile phone signals. Explain how microwaves heat food and describe the potential dangers of microwave exposure to humans.",
+    mark: ["Microwaves are absorbed by water molecules in the food","Water molecules vibrate, increasing their kinetic energy — this is heating","Microwaves can penetrate deep into food, heating it throughout","Danger: microwaves can cause internal heating of human body tissue","This can damage cells — especially eyes and reproductive organs are vulnerable","Microwaves are non-ionising (so do not cause cancer directly like UV/gamma)"]
+  },
+  {
+    marks: 2, type:'short',
+    q: "Calculate the frequency of a microwave with a wavelength of 0.12 m. Give your answer in GHz. (Speed of light = 3 × 10⁸ m/s)",
+    mark: ["f = v ÷ λ = (3 × 10⁸) ÷ 0.12","= 2.5 × 10⁹ Hz = 2.5 GHz (1 mark for correct substitution, 1 mark for correct answer with unit)"]
+  },
+  {
+    marks: 3, type:'short',
+    q: "State three properties shared by all electromagnetic waves.",
+    mark: ["All travel at 3 × 10⁸ m/s in a vacuum (speed of light)","All are transverse waves","All can travel through a vacuum","All transfer energy","All obey the wave equation v = fλ"]
+  },
+  {
+    marks: 5, type:'structured',
+    q: "Hospitals use both X-rays and gamma rays for medical purposes. Describe the uses of each and compare the risks associated with their use.",
+    context: "X-rays and gamma rays are both found at the high-frequency end of the EM spectrum.",
+    mark: ["X-rays: used for imaging bones and internal structures — dense tissue absorbs more X-rays","Gamma rays: used in radiotherapy to kill cancer cells; used as medical tracers to monitor organ function","Both are ionising — can remove electrons from atoms","Both can damage DNA, causing mutations and increasing cancer risk","Gamma rays are more penetrating than X-rays (higher frequency, more energy)","Medical staff use protective equipment (lead aprons, lead screens) to minimise exposure","Patients: benefits of diagnosis/treatment outweigh risks for individual exposures","Gamma-ray therapy uses focused beams to maximise tumour dose whilst minimising damage to surrounding tissue"]
+  },
+];
+
+function buildWritten() {
+  const c = document.getElementById('written-container');
+  c.innerHTML = '';
+  writtenData.forEach((q, i) => {
+    const div = document.createElement('div');
+    div.className = 'question-block';
+    const badge = q.type === 'structured' ? '<span class="q-type-badge">Structured</span>' : '<span class="q-type-badge" style="background:#e3f2fd;color:#1565c0">Short answer</span>';
+    const ctx = q.context ? `<div class="q-context">${q.context}</div>` : '';
+    div.innerHTML = `
+      <div class="q-header">
+        <div class="q-number">${i+1}</div>
+        <div class="q-text">${q.q} ${badge}</div>
+        <div class="q-marks">${q.marks} marks</div>
+      </div>
+      ${ctx}
+      <textarea class="written-area" placeholder="Write your answer here..."></textarea>
+      <button class="reveal-btn" onclick="toggleMS(${i})">Show mark scheme</button>
+      <div class="mark-scheme" id="ms-${i}">
+        <strong>Mark scheme (${q.marks} marks):</strong><br>
+        ${q.mark.map(p => `<div class="mark-point">${p}</div>`).join('')}
+        <div style="margin-top:0.5rem;font-size:0.8rem;color:var(--muted)">Award 1 mark per valid point up to maximum. Look for key scientific terminology.</div>
+      </div>
+    `;
+    c.appendChild(div);
+  });
+}
+
+function toggleMS(i) {
+  const ms = document.getElementById('ms-' + i);
+  const btn = ms.previousElementSibling;
+  ms.classList.toggle('show');
+  btn.textContent = ms.classList.contains('show') ? 'Hide mark scheme' : 'Show mark scheme';
+}
+
+// ===== GRADE 7-9 =====
+const grade79Data = [
+
+  // ---- GRADE 7 ----
+  {
+    grade: 7, marks: 4,
+    q: "Explain why gamma rays are more dangerous to human health than radio waves, even though both are types of electromagnetic radiation.",
+    hint: "Think about frequency, energy, and what 'ionising' means at the cellular level.",
+    mark: [
+      "Gamma rays have a much higher frequency than radio waves",
+      "Higher frequency → greater energy per photon/wave",
+      "Gamma rays are ionising — they have enough energy to remove electrons from atoms",
+      "Ionisation can break chemical bonds in DNA molecules",
+      "Damaged DNA may lead to mutations → cancer or cell death",
+      "Radio waves are non-ionising — not enough energy to remove electrons or damage DNA",
+      "Radio waves may only cause slight heating effects at very high intensities"
+    ]
+  },
+  {
+    grade: 7, marks: 4,
+    q: "A student claims that 'all electromagnetic radiation is dangerous'. Evaluate this claim using examples from across the spectrum.",
+    hint: "Consider: ionising vs non-ionising, dose and context, beneficial uses.",
+    mark: [
+      "Claim is an oversimplification — danger depends on type and dose",
+      "Ionising radiation (UV, X-rays, gamma) can damage DNA — genuinely dangerous at sufficient doses",
+      "Non-ionising (radio, microwaves, IR, visible) do not damage DNA directly",
+      "Visible light — generally harmless, essential for sight; only dangerous in extreme intensities (e.g. lasers)",
+      "Infrared — causes heating; can burn skin at high intensity but safe in everyday use",
+      "Microwaves — safe at normal exposure levels; danger only from internal heating at very high intensities",
+      "Radio waves — no known significant health risks at normal levels",
+      "Conclusion: not all EM radiation is equally dangerous; context, intensity and frequency all matter"
+    ]
+  },
+  {
+    grade: 7, marks: 5,
+    q: "Describe and explain how X-rays are used to produce an image of a broken bone. In your answer, explain why the image shows bones clearly but soft tissue is less visible.",
+    hint: "Think about what different tissues do to X-rays — absorb, transmit.",
+    mark: [
+      "X-rays are directed at the patient's body from one side",
+      "A detector (photographic film or digital detector) is placed on the other side",
+      "X-rays are partly absorbed and partly transmitted depending on the tissue",
+      "Bone is dense — contains calcium — absorbs X-rays strongly → appears white/light on image",
+      "Soft tissue (muscle, skin) is less dense — transmits more X-rays → appears darker on image",
+      "Where X-rays reach the detector they darken the film (or register on digital sensor)",
+      "Breaks/fractures visible as discontinuities in the bone shadow",
+      "High contrast between bone and soft tissue makes bones clearly visible"
+    ]
+  },
+  {
+    grade: 7, marks: 4,
+    q: "Microwaves are used in mobile phone communication. Some people are concerned that living near a phone mast could be harmful. Using your knowledge of electromagnetic radiation, assess whether this concern is scientifically justified.",
+    context: "Phone masts emit microwaves at frequencies around 1–5 GHz. The intensity of microwaves decreases rapidly with distance from the mast.",
+    hint: "Address both the science of microwaves AND the effect of distance on intensity.",
+    mark: [
+      "Microwaves are non-ionising — do not have enough energy to damage DNA directly",
+      "The only established risk is internal heating of body tissue",
+      "Intensity decreases with distance (inverse square law — intensity ∝ 1/d²)",
+      "At distances typical of living near a mast, intensity is very low",
+      "Very low intensity → negligible heating effect on tissue",
+      "Current scientific consensus: no proven health risk at typical exposure levels near masts",
+      "Concern is understandable but not well-supported by current evidence",
+      "Precautionary principle: ongoing monitoring is reasonable given uncertainty"
+    ]
+  },
+  {
+    grade: 7, marks: 5,
+    q: "An X-ray has a frequency of 3 × 10¹⁸ Hz. An infrared wave has a wavelength of 1 × 10⁻⁵ m. (a) Calculate the wavelength of the X-ray. (b) Calculate the frequency of the infrared wave. (c) Explain which carries more energy per photon and why. (Speed of light = 3 × 10⁸ m/s)",
+    hint: "Use v = fλ for both parts, then compare frequencies.",
+    mark: [
+      "(a) λ = v ÷ f = (3×10⁸) ÷ (3×10¹⁸) = 1×10⁻¹⁰ m (1 mark correct substitution, 1 mark answer)",
+      "(b) f = v ÷ λ = (3×10⁸) ÷ (1×10⁻⁵) = 3×10¹³ Hz (1 mark correct answer)",
+      "(c) X-ray frequency (3×10¹⁸ Hz) >> IR frequency (3×10¹³ Hz)",
+      "Higher frequency → more energy per photon (E ∝ f)",
+      "X-rays carry far more energy — sufficient to ionise atoms; IR only causes heating"
+    ]
+  },
+
+  // ---- GRADE 8 ----
+  {
+    grade: 8, marks: 6,
+    q: "Evaluate the risks and benefits of using X-rays and gamma rays in medicine. In your answer, refer to the ionising nature of both types of radiation and discuss how risks are managed in practice.",
+    context: "In the UK, over 50 million X-ray images are taken each year. Gamma knife surgery uses multiple focused gamma beams to treat brain tumours with sub-millimetre precision.",
+    hint: "Structure: use of X-rays → use of gamma rays → shared risks → risk management strategies → evaluation.",
+    mark: [
+      "X-rays: non-invasive imaging of bones, organs and tissues — early diagnosis of fractures, tumours, disease",
+      "Gamma rays: radiotherapy destroys cancer cells; gamma knife focuses beams to treat inoperable brain tumours",
+      "Gamma rays as tracers: injected into body, organ function monitored externally",
+      "Both are ionising — can remove electrons from atoms, break DNA bonds → risk of mutation and secondary cancer",
+      "Risk management: lead shielding, minimum exposure time, limiting scan frequency, distance (inverse square law)",
+      "Gamma knife: multiple beams converge on tumour — high dose at target, very low dose to surrounding healthy tissue",
+      "Medical staff: dosimeters worn, strict annual exposure limits monitored",
+      "Evaluation: benefits of diagnosis/treatment generally outweigh risks for individual patients",
+      "Untreated cancer poses greater risk than radiation exposure from targeted treatment",
+      "Radiographers face cumulative risk — hence stricter occupational limits than patients"
+    ]
+  },
+  {
+    grade: 8, marks: 6,
+    q: "The table shows the intensity of UV radiation reaching Earth's surface at different ozone layer thicknesses. Describe and explain the trend shown, and evaluate what this tells us about the health implications of ozone depletion.",
+    context: "Ozone thickness (Dobson units): 400 → UV intensity: 1.0 (relative); 300 → 1.4; 200 → 2.1; 100 → 4.3; 50 → 8.6",
+    hint: "Describe the pattern precisely, explain using absorption physics, then link to health consequences with supporting reasoning.",
+    mark: [
+      "As ozone thickness decreases, UV intensity at the surface increases (inverse relationship)",
+      "Relationship is non-linear — halving ozone roughly doubles UV intensity",
+      "Ozone molecules absorb UV radiation before it reaches Earth's surface",
+      "Less ozone → less absorption → more UV transmitted through atmosphere",
+      "UV is ionising — can damage DNA in skin cells, causing mutations",
+      "Greater UV dose → higher probability of DNA damage per exposure",
+      "Increased mutation rate → higher incidence of skin cancer and cataracts",
+      "At 50 DU (near ozone hole levels), UV is ~8.6× normal — dramatically elevated cancer risk",
+      "Evaluation: even modest ozone depletion (400→300 DU) increases UV by 40% — significant public health impact",
+      "Ozone recovery (due to Montreal Protocol banning CFCs) is measurable — demonstrates effectiveness of intervention"
+    ]
+  },
+  {
+    grade: 8, marks: 5,
+    q: "A satellite communication system uses microwaves at 12 GHz. A radio broadcasting system uses radio waves at 200 kHz. (a) Calculate the wavelength of the microwave signal. (b) Calculate the wavelength of the radio wave. (c) Suggest two reasons why microwaves rather than the 200 kHz radio waves are used for satellite communication.",
+    hint: "Complete both calculations first. For part (c), think about what happens to long-wavelength radio waves in the atmosphere.",
+    mark: [
+      "(a) λ = v÷f = (3×10⁸)÷(12×10⁹) = 0.025 m (2.5 cm)",
+      "(b) λ = (3×10⁸)÷(200×10³) = 1500 m",
+      "(c) Long-wavelength radio waves (200 kHz) are reflected by the ionosphere — cannot reach satellites in orbit",
+      "(c) Microwaves pass straight through the ionosphere and atmosphere to the satellite",
+      "(c) Microwaves have shorter wavelength → higher frequency → can carry more data (greater bandwidth)",
+      "(c) Microwaves are less affected by diffraction around large obstacles at these frequencies"
+    ]
+  },
+  {
+    grade: 8, marks: 5,
+    q: "Optical fibres use total internal reflection to transmit visible light and infrared signals. A signal loses 0.2 dB of power per km. A hospital needs to transmit a medical image from a scanner 8 km away. (a) Calculate total signal loss over 8 km. (b) Explain why optical fibres are preferred over copper cables for this application. (c) Predict what would happen to the image quality if the signal loss per km increased to 1.5 dB.",
+    hint: "Part (a) is straightforward multiplication. Parts (b) and (c) require scientific reasoning.",
+    mark: [
+      "(a) Total loss = 0.2 × 8 = 1.6 dB",
+      "(b) Optical fibres carry more data per second than copper — medical images are large files",
+      "(b) Much lower signal attenuation over distance than copper cables",
+      "(b) No electromagnetic interference from other equipment — important in hospitals with sensitive electronics",
+      "(b) Signals travel at speed of light — minimal transmission delay",
+      "(c) Loss = 1.5 × 8 = 12 dB — much greater attenuation",
+      "(c) Signal strength greatly reduced → image would be degraded/pixelated or undetectable",
+      "(c) Signal amplification (repeaters) would be needed at intervals — additional cost/complexity"
+    ]
+  },
+  {
+    grade: 8, marks: 6,
+    q: "Infrared radiation, visible light, and ultraviolet radiation all come from the Sun. Describe how each interacts differently with human skin, and explain these differences in terms of wave properties. Then evaluate which poses the greatest long-term health risk and why.",
+    hint: "Work through each wave type systematically. For the evaluation, consider both acute and long-term effects.",
+    mark: [
+      "Infrared: absorbed by skin → converted to thermal energy → warming sensation / burns at high intensity",
+      "IR is non-ionising — effect is purely thermal, no DNA damage",
+      "Visible light: mostly reflected/transmitted by skin; absorbed pigments cause tanning; generally harmless",
+      "UV: shorter wavelength → higher frequency → more energy per photon than IR or visible",
+      "UV is ionising (especially UV-B and UV-C) — enough energy to damage DNA directly",
+      "UV causes sunburn (acute), and repeated exposure damages DNA repair mechanisms",
+      "Accumulated UV exposure → mutation of p53 tumour suppressor gene → melanoma/skin cancer",
+      "UV also denatures proteins in eye lens → cataracts",
+      "IR causes immediate sensation/pain warning → protective response; UV does not (no immediate sensation)",
+      "Evaluation: UV poses greatest long-term risk — ionising, cumulative DNA damage, no immediate warning, linked to cancer"
+    ]
+  },
+
+  // ---- GRADE 9 ----
+  {
+    grade: 9, marks: 6,
+    q: "A physicist is designing a system to transmit medical imaging data from a remote clinic to a hospital. Two options are: (A) microwave satellite link, (B) optical fibre cable. Evaluate both options fully and justify a recommendation, considering the specific constraints of a remote location.",
+    context: "The clinic is 200 km from the hospital, in a mountainous region with no existing cable infrastructure. Medical images (CT scans) average 150 MB per file. Latency (signal delay) is critical for real-time consultations.",
+    hint: "Use all contextual information — distance, terrain, file size, latency requirements all affect which is better.",
+    mark: [
+      "Option A (microwave/satellite): no cable infrastructure needed — major advantage in mountainous terrain",
+      "Satellite at 35,786 km → latency ~240 ms each way — problematic for real-time consultation",
+      "Microwaves can be affected by atmospheric scattering — reliability concern in mountains",
+      "High bandwidth possible but shared with other users — may slow during peak times",
+      "Option B (optical fibre): extremely high bandwidth, very low latency (speed of light, ~1 ms per 200 km)",
+      "Near-zero attenuation — 150 MB images transmit with no degradation",
+      "Installing 200 km of cable in mountains: extremely expensive, slow, physically challenging",
+      "Once installed, optical fibre is highly reliable with minimal maintenance",
+      "Evaluation: for a permanent, high-usage clinic → optical fibre justified despite installation cost",
+      "For a temporary or low-usage clinic → satellite is pragmatic despite latency",
+      "Recommendation must be clearly justified using specific data from the context (credit logical reasoning)"
+    ]
+  },
+  {
+    grade: 9, marks: 6,
+    q: "A cancer treatment centre uses gamma rays from a cobalt-60 source for radiotherapy. The treatment team proposes switching to a linear accelerator (LINAC) that produces X-rays instead. Evaluate the scientific case for and against this change, considering the properties of both types of radiation and the biological effects on tumour and healthy tissue.",
+    context: "Cobalt-60 emits gamma rays at 1.17 MeV and 1.33 MeV. A LINAC can produce X-rays at energies of 6–25 MeV, with a beam that can be precisely shaped and intensity-modulated.",
+    hint: "Consider penetration depth, ionising ability, energy, precision, and biological risk to surrounding tissue.",
+    mark: [
+      "Both gamma rays and X-rays are ionising — damage DNA causing cancer cell death (the therapeutic mechanism)",
+      "Cobalt-60: fixed energies (1.17 and 1.33 MeV) — less flexibility in dose delivery",
+      "LINAC X-rays: variable energy (6–25 MeV) — can tune penetration depth to tumour location",
+      "Higher energy X-rays more penetrating — better for deep-seated tumours",
+      "LINAC beam can be shaped and intensity-modulated (IMRT) — spares surrounding healthy tissue",
+      "Cobalt beam less precise — greater dose to surrounding tissue",
+      "Higher energy from LINAC → greater biological damage per photon — more effective at killing resistant tumour cells",
+      "Cobalt-60 source decays (half-life 5.27 years) → activity decreases, treatment times must lengthen; LINAC has no decay issue",
+      "Cobalt source requires handling/disposal of radioactive material — safety/logistical challenge",
+      "Evaluation: LINAC offers greater precision, flexibility and energy — superior for most tumour types",
+      "Case against LINAC: higher capital cost; cobalt units simpler, cheaper, usable in low-resource settings"
+    ]
+  },
+  {
+    grade: 9, marks: 5,
+    q: "A UV source emits light at a wavelength of 280 nm. (a) Calculate the frequency of this UV light. (b) A glass window absorbs 95% of UV at this wavelength. Calculate the percentage of UV that would remain after passing through two such panes of glass. (c) Explain why UV causes more biological damage than visible light at the same intensity, linking your answer to atomic structure.",
+    hint: "For (b): apply 5% transmission twice. For (c), think about energy and ionisation at atomic level.",
+    mark: [
+      "(a) f = v÷λ = (3×10⁸)÷(280×10⁻⁹) = 1.07×10¹⁵ Hz",
+      "(b) After first pane: 100% − 95% = 5% transmitted",
+      "(b) After second pane: 5% × 5% = 0.25% of original UV remains",
+      "(b) Two panes reduce UV to just 0.25% — almost all absorbed",
+      "(c) UV photons have higher frequency → more energy per photon than visible light photons",
+      "(c) UV photons have enough energy to eject electrons from atoms (ionisation)",
+      "(c) Ionisation breaks covalent bonds in DNA molecules — specifically the base pairs encoding genetic information",
+      "(c) Visible light photons lack sufficient energy to ionise — may only cause electronic excitation",
+      "(c) Excitation is reversible; DNA bond breakage is not — hence UV causes lasting biological damage"
+    ]
+  },
+  {
+    grade: 9, marks: 6,
+    q: "The search for extraterrestrial intelligence (SETI) uses radio telescopes to detect signals from space. Scientists argue that radio waves are the best part of the EM spectrum to use for this purpose. Construct and justify a scientific argument for why radio waves are the optimal choice, and critically evaluate one alternative.",
+    context: "The Milky Way galaxy is approximately 100,000 light years across. The interstellar medium contains clouds of gas, dust, and charged particles. Any signal must travel vast distances through space and the interstellar medium.",
+    hint: "Think about what radio waves can do that other EM waves cannot — penetration, speed, diffraction, background noise.",
+    mark: [
+      "All EM waves travel at speed of light — radio waves have no speed disadvantage over vast distances",
+      "Radio waves have very long wavelengths — diffract around/through dust clouds and gas in interstellar medium",
+      "Higher-frequency radiation (UV, X-rays, gamma) is more strongly scattered/absorbed by interstellar dust",
+      "IR is absorbed by molecular clouds — would degrade over galactic distances",
+      "Visible light: interstellar dust causes extinction (dimming) — significant over 100,000 light years",
+      "Radio waves penetrate the interstellar medium with minimal attenuation — signal survives long distances",
+      "Natural background radio emission is relatively low in specific frequency ranges (the 'cosmic watering hole' at 1.4–1.7 GHz)",
+      "A civilisation trying to be detected would logically transmit in a low-noise window — radio fits this",
+      "Alternative (e.g. laser/visible light): higher directional precision — but requires knowing exact direction of source",
+      "Evaluation of alternative: laser more vulnerable to dust extinction; radio waves detectable across wider search angles"
+    ]
+  },
+  {
+    grade: 9, marks: 5,
+    q: "Scientists use spectroscopy — analysing the EM radiation emitted or absorbed by substances — to determine the composition of stars and distant galaxies. Explain the physical principles behind this technique, and evaluate the claim that 'we can know what a galaxy is made of without ever visiting it'.",
+    context: "Every element absorbs and emits specific wavelengths of EM radiation, producing a unique 'fingerprint' spectrum. Light from distant galaxies shows redshift — all wavelengths are shifted towards longer wavelengths.",
+    hint: "Explain emission and absorption spectra physically, then address both the claim's strength and its limitations.",
+    mark: [
+      "Atoms have discrete energy levels — electrons can only exist at specific energies",
+      "When an electron drops to a lower energy level, a photon of a specific frequency/wavelength is emitted",
+      "When a photon of exactly the right energy hits an atom, an electron absorbs it and jumps to higher level",
+      "This produces emission spectra (bright lines) and absorption spectra (dark lines) — both unique to each element",
+      "Comparing a galaxy's spectrum to known element spectra identifies which elements are present",
+      "Redshift: wavelengths stretched by galaxy's recession — but pattern of lines still identifiable after correction",
+      "Supporting the claim: technique is based on fundamental atomic physics — consistent across the universe",
+      "Spectroscopy identifies elements, temperature, and even velocity of distant objects with confidence",
+      "Evaluating the claim: we cannot sample the material directly — stellar interior conditions may produce unexpected chemistry",
+      "Very distant galaxies may contain elements not yet known — unusual conditions may complicate interpretation",
+      "Balanced conclusion: the technique is highly reliable for known elements but has limits — the claim is largely but not unconditionally justified"
+    ]
+  },
+  {
+    grade: 9, marks: 6,
+    q: "A new medical imaging technique uses terahertz (THz) radiation — frequencies between microwave and infrared (0.3–3 THz). Initial studies suggest THz can image soft tissue with better contrast than X-rays and without ionising radiation. Evaluate the potential of THz imaging as a replacement for X-ray imaging, using your knowledge of the EM spectrum.",
+    context: "THz radiation: frequency ~1 THz, wavelength ~0.3 mm. It is non-ionising and is strongly absorbed by water. X-ray imaging exposes patients to ionising radiation with a dose of approximately 0.1 mSv per chest X-ray.",
+    hint: "Systematically compare: safety, penetration, resolution, contrast, practicality. A balanced evaluation with a justified conclusion earns top marks.",
+    mark: [
+      "THz is non-ionising — no risk of DNA damage or radiation-induced cancer; significant safety advantage over X-rays",
+      "Eliminates need to limit scan frequency — could allow more frequent monitoring without radiation risk",
+      "THz strongly absorbed by water — human body is ~60% water → very limited penetration depth",
+      "THz useful for surface and near-surface imaging (skin, teeth) but cannot image deep internal structures",
+      "X-rays penetrate deep tissue and bone — essential for imaging lungs, abdomen, fractures",
+      "THz resolution (wavelength ~0.3 mm) — lower than X-ray (wavelength ~0.1 nm); X-rays provide finer structural detail",
+      "THz shows better contrast in soft tissue (different water content in healthy vs cancerous tissue) — potential advantage for early cancer detection",
+      "THz sources and detectors are more expensive and less portable than X-ray equipment — practical limitation",
+      "THz imaging at low temperatures currently — technological barriers to clinical deployment",
+      "Evaluation: THz is a promising complement to X-ray for specific applications (skin cancer, dental) but cannot fully replace X-rays for deep-tissue or bone imaging",
+      "A hybrid approach — THz for soft tissue, X-ray for skeletal/deep — would maximise benefit while minimising radiation exposure"
+    ]
+  },
+];
+
+function buildGrade79() {
+  const container = document.getElementById('grade79-container');
+
+  // Sub-filter buttons
+  container.innerHTML = `
+    <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:1.25rem;">
+      <button onclick="filterGrade('all')" id="gf-all" style="padding:0.45rem 1rem;border:1.5px solid #3f51b5;border-radius:20px;background:#3f51b5;color:white;cursor:pointer;font-size:0.85rem;font-weight:600;">All grades</button>
+      <button onclick="filterGrade(7)" id="gf-7" style="padding:0.45rem 1rem;border:1.5px solid #43a047;border-radius:20px;background:white;color:#43a047;cursor:pointer;font-size:0.85rem;font-weight:600;">Grade 7</button>
+      <button onclick="filterGrade(8)" id="gf-8" style="padding:0.45rem 1rem;border:1.5px solid #f9a825;border-radius:20px;background:white;color:#c77800;cursor:pointer;font-size:0.85rem;font-weight:600;">Grade 8</button>
+      <button onclick="filterGrade(9)" id="gf-9" style="padding:0.45rem 1rem;border:1.5px solid #e53935;border-radius:20px;background:white;color:#e53935;cursor:pointer;font-size:0.85rem;font-weight:600;">Grade 9</button>
+    </div>
+    <div id="g79-questions"></div>
+  `;
+
+  renderGrade79Questions('all');
+}
+
+function filterGrade(g) {
+  ['all',7,8,9].forEach(x => {
+    const btn = document.getElementById('gf-' + x);
+    const isActive = x === g;
+    if (x === 'all') { btn.style.background = isActive ? '#3f51b5' : 'white'; btn.style.color = isActive ? 'white' : '#3f51b5'; }
+    else if (x === 7) { btn.style.background = isActive ? '#43a047' : 'white'; btn.style.color = isActive ? 'white' : '#43a047'; }
+    else if (x === 8) { btn.style.background = isActive ? '#f9a825' : 'white'; btn.style.color = isActive ? 'white' : '#c77800'; }
+    else if (x === 9) { btn.style.background = isActive ? '#e53935' : 'white'; btn.style.color = isActive ? 'white' : '#e53935'; }
+  });
+  renderGrade79Questions(g);
+}
+
+function gradeColor(g) {
+  return g === 7 ? '#43a047' : g === 8 ? '#f9a825' : '#e53935';
+}
+function gradeTextColor(g) {
+  return g === 7 ? '#fff' : g === 8 ? '#333' : '#fff';
+}
+
+function renderGrade79Questions(filter) {
+  const c = document.getElementById('g79-questions');
+  c.innerHTML = '';
+  const filtered = filter === 'all' ? grade79Data : grade79Data.filter(q => q.grade === filter);
+  let globalIdx = 0;
+  filtered.forEach((q) => {
+    const idx = grade79Data.indexOf(q);
+    const div = document.createElement('div');
+    div.className = 'question-block';
+    div.style.borderTop = `4px solid ${gradeColor(q.grade)}`;
+    const ctx = q.context ? `<div class="q-context">${q.context}</div>` : '';
+    div.innerHTML = `
+      <div class="q-header">
+        <div class="q-number" style="background:${gradeColor(q.grade)};color:${gradeTextColor(q.grade)}">${++globalIdx}</div>
+        <div class="q-text">${q.q}
+          <span class="q-type-badge" style="background:${gradeColor(q.grade)}22;color:${gradeColor(q.grade)};border:1px solid ${gradeColor(q.grade)}44;">Grade ${q.grade}</span>
+        </div>
+        <div class="q-marks">${q.marks} marks</div>
+      </div>
+      ${ctx}
+      <div class="q-hint">💡 ${q.hint}</div>
+      <textarea class="written-area" style="min-height:130px" placeholder="Write your full answer here..."></textarea>
+      <button class="reveal-btn" style="background:${gradeColor(q.grade)};color:${gradeTextColor(q.grade)}" onclick="toggleMS79(${idx})">Show mark scheme</button>
+      <div class="mark-scheme" id="ms79-${idx}">
+        <strong>Mark scheme (${q.marks} marks — award 1 mark per valid point up to maximum):</strong><br>
+        ${q.mark.map(p => `<div class="mark-point">${p}</div>`).join('')}
+        <div style="margin-top:0.75rem;padding:0.5rem;background:#e8f5e9;border-radius:6px;font-size:0.8rem;color:#2e7d32;">
+          <strong>QWC reminder:</strong> For 5–6 mark questions, also credit logical structure, correct use of scientific terminology, and a clear conclusion where evaluation is asked for.
+        </div>
+      </div>
+    `;
+    c.appendChild(div);
+  });
+}
+
+function toggleMS79(i) {
+  const ms = document.getElementById('ms79-' + i);
+  if (!ms) return;
+  const btn = ms.previousElementSibling;
+  ms.classList.toggle('show');
+  btn.textContent = ms.classList.contains('show') ? 'Hide mark scheme' : 'Show mark scheme';
+}
+
+// ===== MATCH UP =====
+const matchPairs = [
+  { use: "Cooking food from the inside out", wave: "Microwaves" },
+  { use: "Detecting broken bones in a hospital", wave: "X-rays" },
+  { use: "Broadcasting TV and radio signals", wave: "Radio waves" },
+  { use: "Treating cancer tumours (radiotherapy)", wave: "Gamma rays" },
+  { use: "TV remote controls", wave: "Infrared" },
+  { use: "Making bank notes fluoresce to detect fakes", wave: "Ultraviolet" },
+  { use: "Optical fibre data transmission", wave: "Infrared" },
+  { use: "Sterilising medical equipment", wave: "Gamma rays" },
+  { use: "Airport security scanners (luggage)", wave: "X-rays" },
+  { use: "Satellite phone communication", wave: "Microwaves" },
+];
+
+let matchBuilt = false;
+let matchSelected = null;
+let matchCorrect = 0;
+let matchDone = [];
+
+function buildMatch() {
+  matchBuilt = true;
+  const c = document.getElementById('match-container');
+  c.innerHTML = '';
+
+  const uses = matchPairs.map((p, i) => ({ text: p.use, idx: i }));
+  const waves = [...new Set(matchPairs.map(p => p.wave))];
+  const shuffledUses = [...uses].sort(() => Math.random() - 0.5);
+
+  uses.forEach((u, i) => {
+    const row = document.createElement('div');
+    row.style.cssText = 'display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;margin-bottom:0.75rem;';
+    row.innerHTML = `
+      <div class="match-item" id="use-${i}" onclick="selectUse(${i})">${u.text}</div>
+      <div></div>
+    `;
+    c.appendChild(row);
+  });
+
+  const wavePanel = document.createElement('div');
+  wavePanel.style.cssText = 'background:white;border:1px solid var(--border);border-radius:12px;padding:1rem;margin-top:1rem;';
+  wavePanel.innerHTML = '<div style="font-size:0.85rem;font-weight:600;color:var(--muted);margin-bottom:0.75rem;">EM Waves — click to match:</div><div style="display:flex;flex-wrap:wrap;gap:0.5rem;" id="wave-options">' +
+    ['Radio waves','Microwaves','Infrared','Visible light','Ultraviolet','X-rays','Gamma rays'].map(w =>
+      `<div class="match-item" style="width:auto;padding:0.5rem 1rem" id="wave-${w.replace(' ','_')}" onclick="selectWave('${w}')">${w}</div>`
+    ).join('') + '</div>';
+  c.appendChild(wavePanel);
+
+  document.getElementById('match-total').textContent = matchPairs.length;
+}
+
+function selectUse(idx) {
+  if (matchDone.includes(idx)) return;
+  document.querySelectorAll('[id^="use-"]').forEach(el => el.classList.remove('selected'));
+  matchSelected = idx;
+  document.getElementById('use-' + idx).classList.add('selected');
+}
+
+function selectWave(wave) {
+  if (matchSelected === null) { alert('Select a use on the left first!'); return; }
+  const correct = matchPairs[matchSelected].wave;
+  const useEl = document.getElementById('use-' + matchSelected);
+  if (wave === correct) {
+    useEl.classList.remove('selected');
+    useEl.classList.add('matched-correct');
+    useEl.textContent = '✓ ' + useEl.textContent + ' → ' + wave;
+    matchCorrect++;
+    matchDone.push(matchSelected);
+  } else {
+    useEl.classList.add('matched-wrong');
+    setTimeout(() => { useEl.classList.remove('matched-wrong', 'selected'); }, 800);
+  }
+  matchSelected = null;
+  document.getElementById('match-score').textContent = matchCorrect;
+  document.getElementById('match-progress').style.width = Math.round(matchCorrect / matchPairs.length * 100) + '%';
+}
+
+function resetMatch() {
+  matchBuilt = false;
+  matchSelected = null;
+  matchCorrect = 0;
+  matchDone = [];
+  document.getElementById('match-score').textContent = 0;
+  buildMatch();
+}
+
+// ===== INIT =====
+buildMCQ();
+buildWritten();
+buildGrade79();
+</script>
+</body>
+</html>
